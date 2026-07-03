@@ -1,0 +1,77 @@
+<%- include('partials/header') %>
+
+<main class="container">
+  <div style="display: flex; justify-content: center; align-items: center; min-height: calc(100vh - 200px); padding: 3rem 0;">
+    <div class="glass-card" style="width: 100%; max-width: 460px; padding: 3rem 2.5rem;">
+      
+      <!-- Card Branding Title -->
+      <div style="text-align: center; margin-bottom: 2.25rem;">
+        <span class="hero-badge" style="margin-bottom: 0.75rem;">Simulated Environment</span>
+        <h2 class="card-title" style="font-size: 1.8rem; margin-bottom: 0.5rem; font-family: var(--font-heading);">Sign In</h2>
+        <p class="card-desc" style="font-size: 0.9rem; color: var(--text-muted);">Sign in to access your simulated banking portal.</p>
+      </div>
+
+      <!-- Authentication Error Notifications -->
+      <% if (error) { %>
+        <div class="error-banner" style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 8px; padding: 0.9rem 1.2rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; color: #f87171; font-size: 0.88rem;">
+          <i class="fa-solid fa-triangle-exclamation" style="font-size: 1rem;"></i>
+          <span><%= error %></span>
+        </div>
+      <% } %>
+
+      <!-- Login Form -->
+      <form action="/login" method="POST" style="display: flex; flex-direction: column; gap: 1.4rem;">
+        
+        <!-- Username input group -->
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <label for="username" style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase;">Username</label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <span style="position: absolute; left: 1rem; color: var(--text-muted);"><i class="fa-solid fa-user"></i></span>
+            <input 
+              type="text" 
+              id="username" 
+              name="username" 
+              value="<%= username %>" 
+              placeholder="Username" 
+              required 
+              style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(8, 9, 13, 0.6); color: var(--text-main); font-family: var(--font-body); font-size: 0.95rem; outline: none; transition: var(--transition-smooth);"
+              onfocus="this.style.borderColor='var(--primary-accent)'; this.style.boxShadow='0 0 10px rgba(0, 242, 254, 0.2)';" 
+              onblur="this.style.borderColor='var(--border-color)'; this.style.boxShadow='none';"
+            >
+          </div>
+        </div>
+
+        <!-- Password input group -->
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <label for="password" style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase;">Password</label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <span style="position: absolute; left: 1rem; color: var(--text-muted);"><i class="fa-solid fa-lock"></i></span>
+            <input 
+              type="password" 
+              id="password" 
+              name="password" 
+              placeholder="Password" 
+              required 
+              style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(8, 9, 13, 0.6); color: var(--text-main); font-family: var(--font-body); font-size: 0.95rem; outline: none; transition: var(--transition-smooth);"
+              onfocus="this.style.borderColor='var(--primary-accent)'; this.style.boxShadow='0 0 10px rgba(0, 242, 254, 0.2)';" 
+              onblur="this.style.borderColor='var(--border-color)'; this.style.boxShadow='none';"
+            >
+          </div>
+        </div>
+
+        <!-- Sign In button trigger -->
+        <button type="submit" class="btn btn-primary" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.85rem; font-size: 0.95rem; margin-top: 0.5rem;">
+          <span>Sign In</span> <i class="fa-solid fa-arrow-right-to-bracket"></i>
+        </button>
+      </form>
+
+      <!-- Registration link block -->
+      <div style="margin-top: 2rem; text-align: center; font-size: 0.9rem; color: var(--text-muted);">
+        Don't have an account? <a href="/register" style="color: var(--primary-accent); font-weight: 600; text-decoration: underline;">Register Now</a>
+      </div>
+      
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

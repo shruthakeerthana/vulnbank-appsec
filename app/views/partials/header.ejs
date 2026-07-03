@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <meta name="description" content="<%= description %>">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Premium Styles -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  
+  <!-- Navigation Header -->
+  <header class="main-header">
+    <div class="container nav-wrapper">
+      <!-- Logo Branding -->
+      <a href="/" class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-shield-halved"></i></span>
+        <span class="logo-text">Vuln<span class="logo-icon">Bank</span></span>
+      </a>
+      
+      <!-- Nav Menu Items -->
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <% if (typeof session !== 'undefined' && session && session.userId) { %>
+            <li><a href="/dashboard" class="nav-link">Dashboard</a></li>
+            <li><a href="/transfer" class="nav-link">Transfers</a></li>
+            <li><a href="/transactions" class="nav-link">Ledger</a></li>
+            <li><a href="/logout" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Sign Out</a></li>
+          <% } else { %>
+            <li><a href="/login" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Sign In</a></li>
+          <% } %>
+        </ul>
+      </nav>
+    </div>
+  </header>

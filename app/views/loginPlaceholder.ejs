@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<main class="container">
+  <div style="display: flex; justify-content: center; align-items: center; min-height: calc(100vh - 200px); padding: 3rem 0;">
+    <div class="glass-card" style="width: 100%; max-width: 500px; padding: 3.5rem 3rem; text-align: center;">
+      
+      <!-- Checkmark Icon -->
+      <div class="card-icon" style="margin: 0 auto 1.5rem auto; background: rgba(16, 185, 129, 0.1); color: var(--text-success); width: 60px; height: 60px; border-radius: 50%; font-size: 1.8rem; display: flex; align-items: center; justify-content: center;">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      
+      <h2 class="card-title" style="font-size: 1.85rem; margin-bottom: 1rem; font-family: var(--font-heading);">Account Registered!</h2>
+      
+      <p class="card-desc" style="font-size: 1rem; color: var(--text-main); margin-bottom: 1.5rem; line-height: 1.6;">
+        Your simulated database record has been created successfully.
+      </p>
+
+      <!-- Sandbox Notice Banner -->
+      <div style="background: rgba(138, 43, 226, 0.08); border: 1px solid rgba(138, 43, 226, 0.2); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; text-align: left;">
+        <h4 style="font-family: var(--font-heading); color: #c084fc; font-size: 0.95rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+          <i class="fa-solid fa-flask"></i> Sandbox Info
+        </h4>
+        <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">
+          The authentication sign-in engine is not active yet. In subsequent labs, we will build the user login controls and transaction panels.
+        </p>
+      </div>
+
+      <!-- Action buttons -->
+      <div style="display: flex; gap: 1rem; justify-content: center;">
+        <a href="/register" class="btn btn-secondary" style="font-size: 0.9rem; padding: 0.75rem 1.25rem;">Back to Signup</a>
+        <a href="/" class="btn btn-primary" style="font-size: 0.9rem; padding: 0.75rem 1.25rem;">Go to Home</a>
+      </div>
+      
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,51 @@
+<%- include('partials/header') %>
+
+<main class="container">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-badge">AppSec Learning Platform</div>
+    <h1 class="hero-title">Welcome to the Next Gen <span class="gradient-text">VulnBank</span></h1>
+    <p class="hero-desc">
+      Explore application security concepts in a modern simulated banking portal. Designed specifically to demonstrate vulnerable patterns, mitigation strategies, and security auditing tools.
+    </p>
+    <div class="hero-cta">
+      <a href="#" class="btn btn-primary">Explore Platform</a>
+      <a href="#" class="btn btn-secondary">Read Threat Models</a>
+    </div>
+  </section>
+
+  <!-- Feature Highlights -->
+  <section class="features">
+    <h2 class="section-title">Core Lab Modules</h2>
+    <div class="features-grid">
+      <!-- Card 1 -->
+      <div class="glass-card">
+        <div class="card-icon"><i class="fa-solid fa-key"></i></div>
+        <h3 class="card-title">Authentication & Sessions</h3>
+        <p class="card-desc">
+          Investigate how session cookies, token handling, and multi-factor models are built, broken, and defended.
+        </p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="glass-card">
+        <div class="card-icon"><i class="fa-solid fa-code"></i></div>
+        <h3 class="card-title">Injection Flaws</h3>
+        <p class="card-desc">
+          Examine SQL injections and cross-site scripting (XSS) risks inside banking operations and forms.
+        </p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="glass-card">
+        <div class="card-icon"><i class="fa-solid fa-network-wired"></i></div>
+        <h3 class="card-title">Broken Access Controls</h3>
+        <p class="card-desc">
+          Analyze how authorization checks can fail, revealing account details, transactional audits, or system settings.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

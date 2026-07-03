@@ -1,0 +1,103 @@
+<%- include('partials/header') %>
+
+<main class="container" style="padding: 3rem 0; min-height: calc(100vh - 200px);">
+  <!-- Dashboard Welcome Header -->
+  <section style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem;">
+    <div>
+      <span class="hero-badge" style="margin-bottom: 0.5rem;">Secure Banking Session</span>
+      <h1 style="font-family: var(--font-heading); font-size: 2.25rem; font-weight: 800; margin: 0;">
+        Welcome, <span class="gradient-text"><%= username %></span>
+      </h1>
+      <p style="color: var(--text-muted); margin-top: 0.25rem; font-size: 0.95rem;">
+        Manage your mock assets and examine session telemetry.
+      </p>
+    </div>
+    <div>
+      <!-- Logout Button trigger -->
+      <a href="/logout" class="btn btn-secondary" style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem;">
+        <i class="fa-solid fa-right-from-bracket"></i> <span>Sign Out</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Success Notifications -->
+  <% if (successMessage) { %>
+    <div class="success-banner" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 8px; padding: 0.9rem 1.2rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem; color: var(--text-success); font-size: 0.88rem;">
+      <i class="fa-solid fa-circle-check" style="font-size: 1.1rem;"></i>
+      <span><%= successMessage %></span>
+    </div>
+  <% } %>
+
+  <!-- Dashboard Overview Cards -->
+  <section class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-bottom: 3rem;">
+    <!-- Balance Card -->
+    <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
+        <div class="card-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--text-success);">
+          <i class="fa-solid fa-wallet"></i>
+        </div>
+        <h3 class="card-title" style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
+          Current Balance
+        </h3>
+        <p style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1.5rem;">
+          $<%= Number(balance).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
+        </p>
+      </div>
+      <p class="card-desc" style="font-size: 0.85rem; border-top: 1px solid var(--border-color); padding-top: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fa-solid fa-circle-check" style="color: var(--text-success);"></i> Live database value
+      </p>
+    </div>
+
+    <!-- Quick Actions Card -->
+    <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
+        <div class="card-icon" style="background: rgba(138, 43, 226, 0.1); color: #a855f7;">
+          <i class="fa-solid fa-money-bill-transfer"></i>
+        </div>
+        <h3 class="card-title" style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
+          Quick Actions
+        </h3>
+        <div style="display: flex; flex-direction: column; gap: 0.8rem; margin: 1rem 0;">
+          <a href="/transfer" class="btn btn-primary" style="text-align: center; font-size: 0.85rem; padding: 0.6rem; display: flex; align-items: center; justify-content: center; gap: 0.4rem;">
+            <i class="fa-solid fa-paper-plane"></i> Send Money
+          </a>
+          <a href="/transactions" class="btn btn-secondary" style="text-align: center; font-size: 0.85rem; padding: 0.6rem; display: flex; align-items: center; justify-content: center; gap: 0.4rem;">
+            <i class="fa-solid fa-receipt"></i> Transfer Ledger
+          </a>
+        </div>
+      </div>
+      <p class="card-desc" style="font-size: 0.85rem; border-top: 1px solid var(--border-color); padding-top: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fa-solid fa-clock-rotate-left" style="color: #a855f7;"></i> Real-time logs
+      </p>
+    </div>
+
+    <!-- Profile Details Card -->
+    <div class="glass-card">
+      <div class="card-icon" style="background: rgba(0, 242, 254, 0.1); color: var(--primary-accent);">
+        <i class="fa-solid fa-user-shield"></i>
+      </div>
+      <h3 class="card-title" style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
+        Account Profile
+      </h3>
+      
+      <div style="display: flex; flex-direction: column; gap: 0.75rem; margin: 1rem 0 1.5rem 0;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.95rem; border-bottom: 1px solid rgba(255, 255, 255, 0.03); padding-bottom: 0.5rem;">
+          <span style="color: var(--text-muted);">Username:</span>
+          <span style="font-weight: 600; color: var(--text-main);"><%= username %></span>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.95rem;">
+          <span style="color: var(--text-muted);">Role:</span>
+          <span style="font-weight: 600; text-transform: uppercase; font-size: 0.85rem; background: rgba(138, 43, 226, 0.15); color: #c084fc; padding: 0.2rem 0.6rem; border-radius: 4px; border: 1px solid rgba(138, 43, 226, 0.3);">
+            <%= role %>
+          </span>
+        </div>
+      </div>
+      
+      <p class="card-desc" style="font-size: 0.85rem; border-top: 1px solid var(--border-color); padding-top: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fa-solid fa-lock" style="color: var(--primary-accent);"></i> Session binding active
+      </p>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

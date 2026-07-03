@@ -1,0 +1,99 @@
+<%- include('partials/header') %>
+
+<main class="container">
+  <div style="display: flex; justify-content: center; align-items: center; min-height: calc(100vh - 200px); padding: 3rem 0;">
+    <div class="glass-card" style="width: 100%; max-width: 500px; padding: 3rem 2.5rem;">
+      
+      <!-- Card Branding Title -->
+      <div style="text-align: center; margin-bottom: 2.25rem;">
+        <span class="hero-badge" style="margin-bottom: 0.75rem;"><i class="fa-solid fa-paper-plane"></i> Secure Transfer</span>
+        <h2 class="card-title" style="font-size: 1.8rem; margin-bottom: 0.5rem; font-family: var(--font-heading);">Send Funds</h2>
+        <p class="card-desc" style="font-size: 0.9rem; color: var(--text-muted);">Transfer money instantly to another VulnBank account.</p>
+      </div>
+
+      <!-- Error Notifications -->
+      <% if (error) { %>
+        <div class="error-banner" style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 8px; padding: 0.9rem 1.2rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; color: #f87171; font-size: 0.88rem;">
+          <i class="fa-solid fa-triangle-exclamation" style="font-size: 1rem;"></i>
+          <span><%= error %></span>
+        </div>
+      <% } %>
+
+      <!-- Transfer Form -->
+      <form action="/transfer" method="POST" style="display: flex; flex-direction: column; gap: 1.4rem;">
+        
+        <!-- Recipient Username input group -->
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <label for="recipientUsername" style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase;">Recipient Username</label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <span style="position: absolute; left: 1rem; color: var(--text-muted);"><i class="fa-solid fa-user-astronaut"></i></span>
+            <input 
+              type="text" 
+              id="recipientUsername" 
+              name="recipientUsername" 
+              value="<%= recipientUsername %>" 
+              placeholder="Username of receiver" 
+              required 
+              style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(8, 9, 13, 0.6); color: var(--text-main); font-family: var(--font-body); font-size: 0.95rem; outline: none; transition: var(--transition-smooth);"
+              onfocus="this.style.borderColor='var(--primary-accent)'; this.style.boxShadow='0 0 10px rgba(0, 242, 254, 0.2)';" 
+              onblur="this.style.borderColor='var(--border-color)'; this.style.boxShadow='none';"
+            >
+          </div>
+        </div>
+
+        <!-- Amount input group -->
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <label for="amount" style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase;">Amount ($)</label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <span style="position: absolute; left: 1rem; color: var(--text-muted);"><i class="fa-solid fa-dollar-sign"></i></span>
+            <input 
+              type="number" 
+              step="0.01" 
+              min="1" 
+              max="100000" 
+              id="amount" 
+              name="amount" 
+              value="<%= amount %>" 
+              placeholder="Min $1.00 - Max $100,000.00" 
+              required 
+              style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(8, 9, 13, 0.6); color: var(--text-main); font-family: var(--font-body); font-size: 0.95rem; outline: none; transition: var(--transition-smooth);"
+              onfocus="this.style.borderColor='var(--primary-accent)'; this.style.boxShadow='0 0 10px rgba(0, 242, 254, 0.2)';" 
+              onblur="this.style.borderColor='var(--border-color)'; this.style.boxShadow='none';"
+            >
+          </div>
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Max 2 decimal places.</span>
+        </div>
+
+        <!-- Note input group -->
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <label for="note" style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase;">Note (Optional)</label>
+          <div style="position: relative; display: flex; align-items: flex-start;">
+            <span style="position: absolute; left: 1rem; top: 0.9rem; color: var(--text-muted);"><i class="fa-solid fa-message"></i></span>
+            <textarea 
+              id="note" 
+              name="note" 
+              placeholder="Max 200 characters" 
+              rows="3"
+              style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; border-radius: 8px; border: 1px solid var(--border-color); background: rgba(8, 9, 13, 0.6); color: var(--text-main); font-family: var(--font-body); font-size: 0.95rem; outline: none; transition: var(--transition-smooth); resize: none;"
+              onfocus="this.style.borderColor='var(--primary-accent)'; this.style.boxShadow='0 0 10px rgba(0, 242, 254, 0.2)';" 
+              onblur="this.style.borderColor='var(--border-color)'; this.style.boxShadow='none';"
+            ><%= note %></textarea>
+          </div>
+        </div>
+
+        <!-- Send button trigger -->
+        <button type="submit" class="btn btn-primary" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.85rem; font-size: 0.95rem; margin-top: 0.5rem;">
+          <span>Send Money</span> <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+
+      <!-- Back to Dashboard block -->
+      <div style="margin-top: 2rem; text-align: center; font-size: 0.9rem; color: var(--text-muted);">
+        Cancel and <a href="/dashboard" style="color: var(--primary-accent); font-weight: 600; text-decoration: underline;">Return to Dashboard</a>
+      </div>
+      
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

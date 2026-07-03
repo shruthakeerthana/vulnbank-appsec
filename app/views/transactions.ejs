@@ -1,0 +1,94 @@
+<%- include('partials/header') %>
+
+<main class="container" style="padding: 3rem 0; min-height: calc(100vh - 200px);">
+  <!-- Title section -->
+  <section style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem;">
+    <div>
+      <span class="hero-badge" style="margin-bottom: 0.5rem;"><i class="fa-solid fa-list-ul"></i> Transaction History</span>
+      <h1 style="font-family: var(--font-heading); font-size: 2.25rem; font-weight: 800; margin: 0;">
+        Transfer <span class="gradient-text">Ledger</span>
+      </h1>
+      <p style="color: var(--text-muted); margin-top: 0.25rem; font-size: 0.95rem;">
+        View your secure, immutable account transaction records.
+      </p>
+    </div>
+    <div>
+      <a href="/transfer" class="btn btn-primary" style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem;">
+        <i class="fa-solid fa-paper-plane"></i> <span>Send Funds</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Ledger Log -->
+  <% if (transactions && transactions.length > 0) { %>
+    <div class="glass-card" style="padding: 0; overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; min-width: 800px;">
+        <thead>
+          <tr style="border-bottom: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02);">
+            <th style="padding: 1.25rem 1.5rem; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; width: 220px;">Reference</th>
+            <th style="padding: 1.25rem 1.5rem; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; width: 180px;">Timestamp</th>
+            <th style="padding: 1.25rem 1.5rem; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">Type / Party</th>
+            <th style="padding: 1.25rem 1.5rem; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">Note</th>
+            <th style="padding: 1.25rem 1.5rem; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; text-align: right; padding-right: 2rem; width: 150px;">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% transactions.forEach((txn, index) => { %>
+            <% const isDebit = txn.sender === currentUsername; %>
+            <tr style="border-bottom: <%= index === transactions.length - 1 ? 'none' : '1px solid rgba(255, 255, 255, 0.04)' %>; background: rgba(0,0,0,0.1); transition: var(--transition-smooth);" onmouseover="this.style.background='rgba(255,255,255,0.02)'" onmouseout="this.style.background='rgba(0,0,0,0.1)'">
+              <!-- Reference -->
+              <td style="padding: 1.2rem 1.5rem; font-family: monospace; font-size: 0.9rem; color: var(--primary-accent); font-weight: 600;">
+                <%= txn.transaction_reference || 'LEGACY-TXN' %>
+              </td>
+              <!-- Timestamp -->
+              <td style="padding: 1.2rem 1.5rem; color: var(--text-muted); font-size: 0.85rem;">
+                <%= new Date(txn.created_at).toLocaleString('en-US') %>
+              </td>
+              <!-- Type / Party -->
+              <td style="padding: 1.2rem 1.5rem;">
+                <% if (isDebit) { %>
+                  <span style="color: #f87171; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); padding: 0.2rem 0.5rem; border-radius: 4px; display: inline-flex; align-items: center; gap: 0.3rem; margin-right: 0.5rem;">
+                    <i class="fa-solid fa-arrow-up"></i> Sent
+                  </span>
+                  To <span style="font-weight: 600; color: var(--text-main);"><%= txn.recipient %></span>
+                <% } else { %>
+                  <span style="color: var(--text-success); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); padding: 0.2rem 0.5rem; border-radius: 4px; display: inline-flex; align-items: center; gap: 0.3rem; margin-right: 0.5rem;">
+                    <i class="fa-solid fa-arrow-down"></i> Received
+                  </span>
+                  From <span style="font-weight: 600; color: var(--text-main);"><%= txn.sender %></span>
+                <% } %>
+              </td>
+              <!-- Note -->
+              <td style="padding: 1.2rem 1.5rem; color: var(--text-muted); font-style: <%= txn.note ? 'normal' : 'italic' %>; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                <%= txn.note || 'No note attached' %>
+              </td>
+              <!-- Amount -->
+              <td style="padding: 1.2rem 1.5rem; text-align: right; padding-right: 2rem; font-weight: 700; font-size: 1.05rem; color: <%= isDebit ? 'var(--text-main)' : 'var(--text-success)' %>;">
+                <%= isDebit ? '-' : '+' %>$<%= Number(txn.amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <!-- Empty state -->
+    <div class="glass-card" style="text-align: center; padding: 5rem 2rem;">
+      <div class="card-icon" style="margin: 0 auto 1.5rem auto; background: rgba(255, 255, 255, 0.05); color: var(--text-muted); width: 60px; height: 60px; border-radius: 50%; font-size: 1.8rem; display: flex; align-items: center; justify-content: center;">
+        <i class="fa-solid fa-receipt"></i>
+      </div>
+      <h3 class="card-title" style="margin-bottom: 0.5rem;">No Transactions Yet</h3>
+      <p class="card-desc" style="max-width: 400px; margin: 0 auto 2rem auto;">
+        You haven't sent or received any transfers yet. Start by sending money to another VulnBank account holder.
+      </p>
+      <a href="/transfer" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send First Transfer</a>
+    </div>
+  <% } %>
+
+  <!-- Back link -->
+  <div style="margin-top: 3rem; text-align: center;">
+    <a href="/dashboard" class="btn btn-secondary" style="font-size: 0.9rem; padding: 0.75rem 1.5rem;"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
